@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mani Express — Fast & Reliable Courier Services</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f6a51c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='900' fill='%23071e38'%3EM%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #071e38;
+      --blue: #0e62a8;
+      --orange: #f6a51c;
+      --gold: #ffc44a;
+      --cream: #fffaf1;
+      --text: #1b2b3a;
+      --muted: #68798a;
+      --white: #ffffff;
+      --line: #e8edf2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    .topbar {
+      background: var(--navy);
+      color: #dce8f3;
+      font-size: 13px;
+    }
+    .topbar .container {
+      height: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-links { display: flex; gap: 22px; }
+
+    header {
+      height: 82px;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: grid; place-items: center;
+      color: var(--navy);
+      font-size: 25px;
+      font-weight: 900;
+    }
+    .logo-copy { line-height: 1.05; }
+    .logo-copy strong { display: block; color: var(--navy); font-size: 21px; }
+    .logo-copy span { color: var(--orange); font-size: 12px; letter-spacing: 2.5px; font-weight: 800; }
+
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 700; }
+    .nav-links a { transition: .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--navy) !important;
+      padding: 12px 18px;
+      border-radius: 5px;
+    }
+    .menu-btn { display: none; border: 0; background: none; font-size: 26px; cursor: pointer; }
+
+    .hero {
+      min-height: 590px;
+      background:
+        linear-gradient(90deg, rgba(5,28,55,.97) 0%, rgba(5,28,55,.91) 48%, rgba(5,28,55,.28) 100%),
+        url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85") center/cover;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+    .hero-content { width: 58%; padding: 68px 0; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(42px, 5vw, 68px); line-height: 1.02; margin-bottom: 20px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { max-width: 590px; color: #dbe8f3; font-size: 18px; margin-bottom: 34px; }
+    .hero-actions { display: flex; gap: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 5px;
+      border: 2px solid transparent;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s;
+    }
+    .btn-primary { background: var(--orange); color: var(--navy); }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(255,255,255,.65); color: white; }
+    .btn-outline:hover { background: white; color: var(--navy); }
+
+    .tracking-wrap { margin-top: -54px; position: relative; z-index: 5; }
+    .tracking-box {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 16px 45px rgba(7,30,56,.16);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 210px 1fr 150px;
+      gap: 14px;
+      align-items: end;
+    }
+    .tracking-box label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 7px; }
+    .tracking-box input {
+      width: 100%; height: 52px;
+      border: 1px solid #dbe3ea;
+      border-radius: 5px;
+      padding: 0 15px;
+      outline: none;
+      background: #fbfcfd;
+    }
+    .tracking-box input:focus { border-color: var(--blue); }
+    .tracking-box .btn { height: 52px; }
+
+    .booking { background: #fff; padding-top: 70px; }
+    .booking-card { max-width: 860px; margin: auto; padding: 30px; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 35px rgba(7,30,56,.09); }
+    .booking-card h3 { color: var(--navy); font-size: 24px; margin-bottom: 5px; }
+    .booking-card > p { color: var(--muted); margin-bottom: 22px; }
+    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .booking-field label, .booking-card legend { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 7px; }
+    .booking-field input, .booking-field select { width: 100%; min-height: 48px; border: 1px solid #dbe3ea; border-radius: 5px; padding: 0 12px; background: #fbfcfd; color: var(--text); }
+    .booking-field input:focus, .booking-field select:focus { outline: 2px solid rgba(14,98,168,.2); border-color: var(--blue); }
+    .location-control { display: flex; gap: 8px; }
+    .location-control input { min-width: 0; flex: 1; }
+    .location-control button { border: 1px solid var(--blue); border-radius: 5px; padding: 0 12px; color: var(--blue); background: white; font-weight: 700; cursor: pointer; }
+    .booking-card fieldset { border: 0; margin-top: 18px; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .choice { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 5px; padding: 10px 13px; cursor: pointer; }
+    .booking-actions { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+    .booking-actions a { color: var(--blue); font-weight: 700; }
+    .booking-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+    section { padding: 90px 0; }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 42px; }
+    .section-head .eyebrow { color: var(--blue); }
+    .section-head h2 { color: var(--navy); font-size: clamp(31px, 4vw, 44px); line-height: 1.12; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); }
+
+    .services { background: #f7f9fb; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 34px 30px;
+      transition: .25s;
+    }
+    .service-card:hover { transform: translateY(-7px); box-shadow: 0 16px 35px rgba(7,30,56,.1); border-color: transparent; }
+    .icon {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: #fff4dc;
+      color: var(--orange);
+      display: grid; place-items: center;
+      font-size: 27px;
+      margin-bottom: 20px;
+    }
+    .service-card h3 { color: var(--navy); font-size: 21px; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+    .service-card a { color: var(--blue); font-weight: 800; font-size: 14px; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-image {
+      height: 460px;
+      border-radius: 8px;
+      background: url("https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=1000&q=85") center/cover;
+      position: relative;
+    }
+    .experience {
+      position: absolute;
+      right: -28px; bottom: 30px;
+      width: 150px; height: 150px;
+      background: var(--orange);
+      color: var(--navy);
+      border-radius: 50%;
+      display: grid; place-content: center;
+      text-align: center;
+      border: 8px solid white;
+      font-weight: 800;
+    }
+    .experience strong { display: block; font-size: 38px; line-height: 1; }
+    .about-copy h2 { color: var(--navy); font-size: 42px; line-height: 1.13; margin: 8px 0 18px; }
+    .about-copy p { color: var(--muted); margin-bottom: 20px; }
+    .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 30px; }
+    .checks li { color: var(--navy); font-weight: 700; }
+    .checks li::before { content: "✓"; color: white; background: var(--blue); width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 50%; margin-right: 8px; font-size: 12px; }
+
+    .process { background: var(--navy); color: white; }
+    .process .section-head .eyebrow { color: var(--orange); }
+    .process .section-head h2 { color: white; }
+    .process .section-head p { color: #bdcada; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .step { text-align: center; position: relative; }
+    .step:not(:last-child)::after { content: ""; position: absolute; height: 2px; width: 55%; background: #31516d; top: 34px; left: 72%; }
+    .step-num { width: 68px; height: 68px; border: 2px solid var(--orange); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 18px; color: var(--orange); font-weight: 900; font-size: 20px; background: var(--navy); position: relative; z-index: 2; }
+    .step h3 { margin-bottom: 7px; }
+    .step p { color: #bdcada; font-size: 14px; }
+
+    .stats { background: var(--orange); padding: 38px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; }
+    .stat { color: var(--navy); border-right: 1px solid rgba(7,30,56,.18); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; font-size: 34px; line-height: 1.1; }
+    .stat span { font-weight: 800; font-size: 13px; }
+
+    .cta { background: #edf5fb; padding: 65px 0; }
+    .cta-inner { display: flex; justify-content: space-between; align-items: center; }
+    .cta h2 { color: var(--navy); font-size: 36px; }
+    .cta p { color: var(--muted); }
+
+    footer { background: #06172b; color: #c7d3df; padding: 65px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 45px; padding-bottom: 45px; }
+    footer .logo-copy strong { color: white; }
+    footer h4 { color: white; margin-bottom: 16px; }
+    footer p { font-size: 14px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin: 8px 0; }
+    .footer-links a:hover { color: var(--orange); }
+    .copyright { border-top: 1px solid #1a2d43; padding-top: 20px; display: flex; justify-content: space-between; font-size: 13px; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: var(--navy); color: white;
+      padding: 15px 18px; border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transform: translateY(100px); opacity: 0;
+      transition: .35s; z-index: 50;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 900px) {
+      .topbar-links span { display: none; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 82px; background: white; padding: 20px 4%; box-shadow: 0 12px 25px rgba(0,0,0,.08); }
+      .nav-links.open { display: flex; flex-direction: column; align-items: flex-start; }
+      .menu-btn { display: block; }
+      .hero-content { width: 75%; }
+      .tracking-box { grid-template-columns: 1fr 130px; }
+      .tracking-box > div:first-child { grid-column: 1 / -1; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { gap: 35px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .topbar { display: none; }
+      header, nav { height: 72px; }
+      .nav-links { top: 72px; }
+      .hero { min-height: 520px; }
+      .hero-content { width: 100%; }
+      .hero h1 { font-size: 43px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .tracking-box { grid-template-columns: 1fr; }
+      .tracking-box > div:first-child { grid-column: auto; }
+      .booking-card { padding: 22px 18px; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .location-control { flex-direction: column; }
+      .location-control button { min-height: 42px; }
+      .booking-actions { align-items: flex-start; flex-direction: column; }
+      section { padding: 68px 0; }
+      .service-grid, .about-grid, .steps, .stats-grid { grid-template-columns: 1fr; }
+      .about-image { height: 330px; }
+      .experience { right: 10px; width: 130px; height: 130px; }
+      .checks { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      .stats-grid { gap: 20px; }
+      .stat { border-right: 0; }
+      .cta-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .copyright { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div>Fast delivery across your city and beyond</div>
+      <div class="topbar-links">
+        <span>📞 +1 (555) 123-4567</span>
+        <span>✉ support@maniexpress.com</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a class="logo" href="#">
+        <span class="logo-mark">➤</span>
+        <span class="logo-copy"><strong>MANI</strong><span>EXPRESS</span></span>
+      </a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#process">How It Works</a>
+        <a class="nav-cta" href="#tracking">Track Shipment</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Your trusted logistics partner</span>
+          <h1>We deliver your <span>promise.</span></h1>
+          <p>Fast, secure and reliable courier solutions for businesses and individuals. From local parcels to global shipments, we bring every destination closer.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tracking">Track Your Parcel</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tracking-wrap container" id="tracking">
+      <form class="tracking-box" id="trackingForm">
+        <div>
+          <label for="trackingType">Shipment Type</label>
+          <input id="trackingType" value="Courier / Parcel" aria-label="Shipment type" />
+        </div>
+        <div>
+          <label for="trackingNumber">Tracking Number</label>
+          <input id="trackingNumber" placeholder="Enter e.g. ME123456789" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Track Now</button>
+      </form>
+    </div>
+
+    <section class="booking" id="book">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Local delivery</span>
+          <h2>Book a pickup</h2>
+          <p>Enter your route, choose a vehicle and schedule a convenient pickup.</p>
+        </div>
+        <form class="booking-card" id="bookingForm">
+          <h3>Delivery details</h3>
+          <p>Google Maps directions open in a new tab for your selected route.</p>
+          <div class="booking-grid">
+            <div class="booking-field">
+              <label for="pickupLocation">Current / pickup location</label>
+              <div class="location-control"><input id="pickupLocation" placeholder="Search pickup location" autocomplete="street-address" required><button type="button" id="useLocation">Use current location</button></div>
+            </div>
+            <div class="booking-field">
+              <label for="dropLocation">Drop location</label>
+              <input id="dropLocation" placeholder="Search drop location" autocomplete="street-address" required>
+            </div>
+            <div class="booking-field">
+              <label for="pickupTime">Schedule pickup</label>
+              <input id="pickupTime" type="datetime-local" required>
+            </div>
+            <div class="booking-field">
+              <label for="vehicle">Choose vehicle</label>
+              <select id="vehicle" required>
+                <option value="Bike">Bike</option>
+                <option value="Mini auto">Mini auto</option>
+                <option value="Mini truck">Mini truck</option>
+              </select>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Payment method</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="payment" value="UPI" required> UPI</label>
+              <label class="choice"><input type="radio" name="payment" value="Credit card"> Credit card</label>
+              <label class="choice"><input type="radio" name="payment" value="Debit card"> Debit card</label>
+            </div>
+          </fieldset>
+          <div class="booking-actions">
+            <button class="btn btn-primary" type="submit">Book delivery</button>
+            <a id="mapRoute" href="https://www.google.com/maps" target="_blank" rel="noopener">View route on Google Maps ↗</a>
+          </div>
+          <p class="booking-note">Payment is selected for your booking; secure payment processing must be configured before collecting payments.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What we do</span>
+          <h2>Courier services built around you</h2>
+          <p>Flexible delivery solutions with complete visibility, secure handling and dependable support.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="icon">⚡</div>
+            <h3>Express Delivery</h3>
+            <p>Time-critical shipments delivered at the speed your business demands.</p>
+            <a href="#cta">Learn more →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon">🌍</div>
+            <h3>International Shipping</h3>
+            <p>Connect your business to global markets with seamless customs support.</p>
+            <a href="#cta">Learn more →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon">🏢</div>
+            <h3>Business Solutions</h3>
+            <p>Smart logistics programs designed for scalable and growing businesses.</p>
+            <a href="#cta">Learn more →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon">📦</div>
+            <h3>Door-to-Door</h3>
+            <p>Convenient pickup and final-mile delivery, right to the customer's door.</p>
+            <a href="#cta">Learn more →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon">🛡️</div>
+            <h3>Secure Handling</h3>
+            <p>Protected, carefully monitored shipments with optional insurance coverage.</p>
+            <a href="#cta">Learn more →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon">📍</div>
+            <h3>Live Tracking</h3>
+            <p>Real-time shipment updates and instant status notifications at every step.</p>
+            <a href="#cta">Learn more →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <div class="experience"><strong>12+</strong><span>Years of service</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">About Mani Express</span>
+          <h2>Moving more than parcels</h2>
+          <p>We move businesses, opportunities and important moments. Mani Express combines local expertise with modern technology to deliver every shipment safely and on time.</p>
+          <p>Our dedicated team provides responsive support and transparent service from pickup to final delivery.</p>
+          <ul class="checks">
+            <li>Real-time tracking</li>
+            <li>Secure handling</li>
+            <li>Nationwide network</li>
+            <li>Friendly support</li>
+          </ul>
+          <a class="btn btn-primary" href="#cta">Discover Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple process</span>
+          <h2>Shipping made effortless</h2>
+          <p>Send a package in four straightforward steps.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h3>Book</h3><p>Choose a service and schedule pickup online.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Pickup</h3><p>Our courier collects your shipment.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Track</h3><p>Follow your package in real time.</p></div>
+          <div class="step"><div class="step-num">04</div><h3>Delivered</h3><p>Your parcel arrives safely at its destination.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>98%</strong><span>ON-TIME DELIVERY</span></div>
+        <div class="stat"><strong>50K+</strong><span>SHIPMENTS MONTHLY</span></div>
+        <div class="stat"><strong>120+</strong><span>CITIES COVERED</span></div>
+        <div class="stat"><strong>24/7</strong><span>CUSTOMER SUPPORT</span></div>
+      </div>
+    </div>
+
+    <section class="cta" id="cta">
+      <div class="container cta-inner">
+        <div><h2>Ready to send a shipment?</h2><p>Get a fast quote or speak with our courier experts.</p></div>
+        <a class="btn btn-primary" href="mailto:support@maniexpress.com">Get a Free Quote</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="#">
+            <span class="logo-mark">➤</span>
+            <span class="logo-copy"><strong>MANI</strong><span>EXPRESS</span></span>
+          </a>
+          <p style="margin-top:18px">Reliable courier and logistics solutions that keep your business moving forward.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul class="footer-links"><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#process">How It Works</a></li></ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-links"><li><a href="#services">Express Delivery</a></li><li><a href="#services">International</a></li><li><a href="#services">Business Solutions</a></li></ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p>📞 +1 (555) 123-4567</p>
+          <p>✉ support@maniexpress.com</p>
+          <p>📍 123 Express Avenue</p>
+        </div>
+      </div>
+      <div class="copyright"><span>© 2026 Mani Express. All rights reserved.</span><span>Privacy Policy &nbsp; | &nbsp; Terms of Service</span></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Please enter a tracking number</div>
+
+  <script>
+    const menuButton = document.querySelector('.menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    /* Local backend service (browser storage). Replace this service with a real API
+       for production: POST /api/bookings, GET /api/shipments/:trackingNumber. */
+    const ManiBackend = {
+      bookingsKey: 'maniExpressBookings',
+      shipmentsKey: 'maniExpressShipments',
+
+      read(key) {
+        try { return JSON.parse(localStorage.getItem(key)) || []; }
+        catch (error) { return []; }
+      },
+
+      write(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      },
+
+      createBooking(data) {
+        const bookings = this.read(this.bookingsKey);
+        const booking = {
+          id: 'BK-' + Date.now().toString().slice(-8),
+          trackingNumber: 'ME' + Date.now().toString().slice(-9),
+          status: 'Pickup scheduled',
+          createdAt: new Date().toISOString(),
+          ...data
+        };
+        bookings.push(booking);
+        this.write(this.bookingsKey, bookings);
+
+        const shipments = this.read(this.shipmentsKey);
+        shipments.push({
+          trackingNumber: booking.trackingNumber,
+          status: 'Pickup scheduled',
+          pickup: data.pickup,
+          destination: data.drop,
+          updatedAt: booking.createdAt
+        });
+        this.write(this.shipmentsKey, shipments);
+        return booking;
+      },
+
+      getShipment(trackingNumber) {
+        const normalized = trackingNumber.toUpper.trim();
+        const shipments = this.read(this.shipmentsKey);
+        return shipments.find(item => item.trackingNumber.toUpperCase() === normalized) || null;
+      }
+    };
+
+    function showToast(message, duration = 4000) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    document.getElementById('trackingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const number = document.getElementById('trackingNumber').value.trim();
+      if (!number) {
+        showToast('Please enter a tracking number');
+        return;
+      }
+
+      const shipment = ManiBackend.getShipment(number);
+      showToast(shipment
+        ? number.toUpperCase() + ' — ' + shipment.status
+        : 'No shipment found for ' + number.toUpperCase(),
+        5000);
+    });
+
+    const pickupLocation = document.getElementById('pickupLocation');
+    const dropLocation = document.getElementById('dropLocation');
+    const mapRoute = document.getElementById('mapRoute');
+    function updateMapRoute() {
+      if (pickupLocation.value.trim() && dropLocation.value.trim()) {
+        const route = new URL('https://www.google.com/maps/dir/');
+        route.searchParams.set('api', '1');
+        route.searchParams.set('origin', pickupLocation.value.trim());
+        route.searchParams.set('destination', dropLocation.value.trim());
+        mapRoute.href = route.toString();
+      }
+    }
+    [pickupLocation, dropLocation].forEach(input => input.addEventListener('input', updateMapRoute));
+
+    document.getElementById('useLocation').addEventListener('click', function() {
+      const toast = document.getElementById('toast');
+      if (!navigator.geolocation) {
+        toast.textContent = 'Location is not supported by this browser.';
+      } else {
+        toast.textContent = 'Getting your current location…';
+        navigator.geolocation.getCurrentPosition(position => {
+          pickupLocation.value = position.coords.latitude + ', ' + position.coords.longitude;
+          updateMapRoute();
+          toast.textContent = 'Pickup location added.';
+        }, () => {
+          toast.textContent = 'Could not get location. Enter your pickup address instead.';
+        });
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    });
+
+    const pickupTime = document.getElementById('pickupTime');
+    pickupTime.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      updateMapRoute();
+      const payment = new FormData(this).get('payment');
+      const toast = document.getElementById('toast');
+      toast.textContent = 'Booking request ready: ' + document.getElementById('vehicle').value + ', ' + payment + '. Connect a booking and payment service to confirm.';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 5000);
+    });
+  </script>
+</body>
+</html>
